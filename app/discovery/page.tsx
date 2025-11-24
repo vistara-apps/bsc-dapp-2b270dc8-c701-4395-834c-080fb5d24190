@@ -14,7 +14,7 @@ export default function DiscoveryPage() {
           <div>
             <h1 className="text-4xl font-semibold">Token Discovery</h1>
             <p className="text-text-secondary mt-xs">
-              Real-time monitoring of new BEP20 tokens on BSC
+              Real-time monitoring of new SPL tokens on Solana
             </p>
           </div>
         </div>
@@ -29,7 +29,7 @@ export default function DiscoveryPage() {
           <Card>
             <h3 className="font-semibold mb-sm">Liquidity Tracking</h3>
             <p className="text-sm text-text-secondary">
-              Monitor PancakeSwap liquidity additions
+              Monitor Raydium & Jupiter liquidity additions
             </p>
           </Card>
           <Card>

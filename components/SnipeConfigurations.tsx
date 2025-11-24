@@ -6,12 +6,11 @@ import { Input } from './Input';
 import { ToggleSwitch } from './ToggleSwitch';
 import { Alert } from './Alert';
 import { useState } from 'react';
-import { useB402Payment } from '@/hooks/useB402Payment';
-import { useAccount } from 'wagmi';
+import { useSolanaWallet } from '@/hooks/useSolanaWallet';
 
 interface SnipeConfig {
   targetTokenAddress: string;
-  purchaseAmountBNB: string;
+  purchaseAmountSOL: string;
   slippageTolerance: string;
   maxPriceImpact: string;
   minLiquidity: string;
@@ -19,14 +18,13 @@ interface SnipeConfig {
 }
 
 export function SnipeConfigurations() {
-  const { address } = useAccount();
-  const { pay } = useB402Payment();
+  const { connected, address } = useSolanaWallet();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   
   const [config, setConfig] = useState<SnipeConfig>({
     targetTokenAddress: '',
-    purchaseAmountBNB: '0.1',
+    purchaseAmountSOL: '0.1',
     slippageTolerance: '12',
     maxPriceImpact: '15',
     minLiquidity: '10',
@@ -36,7 +34,7 @@ export function SnipeConfigurations() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!address) {
+    if (!connected) {
       alert('Please connect your wallet first');
       return;
     }
@@ -45,12 +43,9 @@ export function SnipeConfigurations() {
     setSuccess(false);
 
     try {
-      // In production, this would save the config to backend
-      // For demo, we'll simulate a payment for the snipe service
-      await pay({
-        amount: '0.001', // Service fee
-        recipientAddress: '0xa23beff60ad1b91f35e91476475f9e3eba0897d7', // Service wallet
-      });
+      // In production, this would save the config to backend and monitor blockchain
+      // Simulate configuration delay
+      await new Promise(resolve => setTimeout(resolve, 1500));
 
       setSuccess(true);
       
@@ -59,7 +54,7 @@ export function SnipeConfigurations() {
         setSuccess(false);
         setConfig({
           targetTokenAddress: '',
-          purchaseAmountBNB: '0.1',
+          purchaseAmountSOL: '0.1',
           slippageTolerance: '12',
           maxPriceImpact: '15',
           minLiquidity: '10',
@@ -89,19 +84,19 @@ export function SnipeConfigurations() {
           <Input
             label="Target Token Address (Optional)"
             type="text"
-            placeholder="0x..."
+            placeholder="Token mint address..."
             value={config.targetTokenAddress}
             onChange={(e) => setConfig({ ...config, targetTokenAddress: e.target.value })}
             helperText="Leave empty to snipe any new token"
           />
 
           <Input
-            label="Purchase Amount (BNB)"
+            label="Purchase Amount (SOL)"
             type="number"
             step="0.01"
             min="0.01"
-            value={config.purchaseAmountBNB}
-            onChange={(e) => setConfig({ ...config, purchaseAmountBNB: e.target.value })}
+            value={config.purchaseAmountSOL}
+            onChange={(e) => setConfig({ ...config, purchaseAmountSOL: e.target.value })}
             required
           />
 
@@ -128,7 +123,7 @@ export function SnipeConfigurations() {
           />
 
           <Input
-            label="Min Liquidity (BNB)"
+            label="Min Liquidity (SOL)"
             type="number"
             step="1"
             min="1"
@@ -154,10 +149,10 @@ export function SnipeConfigurations() {
         <Alert variant="info">
           <p className="font-medium mb-xs">How it works:</p>
           <ul className="text-sm space-y-xs list-disc list-inside">
-            <li>Your snipe will activate when liquidity is added to PancakeSwap</li>
-            <li>Transaction executes automatically with your configured parameters</li>
+            <li>Monitors Raydium & Jupiter for liquidity additions</li>
+            <li>Executes automatically with your configured parameters</li>
             <li>Anti-rug analysis runs before purchase (if enabled)</li>
-            <li>Service fee: 0.001 USD1 (gasless via B402)</li>
+            <li>Ultra-low Solana transaction fees</li>
           </ul>
         </Alert>
 
@@ -165,17 +160,17 @@ export function SnipeConfigurations() {
           <Button
             type="submit"
             variant="primary"
-            disabled={loading || !address}
+            disabled={loading || !connected}
             className="flex-1"
           >
-            {loading ? 'Configuring...' : 'Deploy Snipe (0.001 USD1)'}
+            {loading ? 'Configuring...' : 'Deploy Snipe Configuration'}
           </Button>
           <Button
             type="button"
             variant="outline"
             onClick={() => setConfig({
               targetTokenAddress: '',
-              purchaseAmountBNB: '0.1',
+              purchaseAmountSOL: '0.1',
               slippageTolerance: '12',
               maxPriceImpact: '15',
               minLiquidity: '10',
