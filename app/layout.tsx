@@ -6,8 +6,8 @@ import { Providers } from "./providers";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "AlphaBot - BSC Trading & Monitoring",
-  description: "Automated Trading & Token Monitoring for Binance Smart Chain",
+  title: "SolanaBot - Solana Trading & Monitoring",
+  description: "Automated Trading, Token Sniping & Monitoring for Solana Network",
 };
 
 export default function RootLayout({

@@ -1,7 +1,7 @@
 'use client';
 
 import { ReactNode, useState } from 'react';
-import { ConnectButton } from '@rainbow-me/rainbowkit';
+import { WalletMultiButton } from '@solana/wallet-adapter-react-ui';
 import { 
   ChartBarIcon, 
   BoltIcon, 
@@ -36,9 +36,9 @@ export function AppShell({ children, variant = 'default' }: AppShellProps) {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-sm">
                 <BoltIcon className="h-8 w-8 text-primary" />
-                <span className="text-2xl font-semibold">AlphaBot</span>
+                <span className="text-2xl font-semibold">SolanaBot</span>
               </div>
-              <ConnectButton />
+              <WalletMultiButton />
             </div>
           </div>
         </header>
@@ -58,7 +58,7 @@ export function AppShell({ children, variant = 'default' }: AppShellProps) {
           <div className="flex items-center justify-between p-md border-b border-bg">
             <div className="flex items-center gap-sm">
               <BoltIcon className="h-6 w-6 text-primary" />
-              <span className="text-xl font-semibold">AlphaBot</span>
+              <span className="text-xl font-semibold">SolanaBot</span>
             </div>
             <button onClick={() => setMobileMenuOpen(false)}>
               <XMarkIcon className="h-6 w-6" />
@@ -85,7 +85,7 @@ export function AppShell({ children, variant = 'default' }: AppShellProps) {
         <div className="flex flex-col flex-grow bg-surface border-r border-bg overflow-y-auto">
           <div className="flex items-center gap-sm p-xl border-b border-bg">
             <BoltIcon className="h-8 w-8 text-primary" />
-            <span className="text-2xl font-semibold">AlphaBot</span>
+            <span className="text-2xl font-semibold">SolanaBot</span>
           </div>
           <nav className="flex-1 p-md space-y-sm">
             {navigation.map((item) => (
@@ -121,7 +121,7 @@ export function AppShell({ children, variant = 'default' }: AppShellProps) {
                 <Bars3Icon className="h-6 w-6" />
               </button>
               <div className="flex-1 lg:flex-none" />
-              <ConnectButton />
+              <WalletMultiButton />
             </div>
           </div>
         </header>

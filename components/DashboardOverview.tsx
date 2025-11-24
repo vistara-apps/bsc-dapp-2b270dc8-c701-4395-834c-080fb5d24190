@@ -47,9 +47,7 @@ export function DashboardOverview() {
                 <p className="text-sm text-text-secondary mb-xs">{stat.name}</p>
                 <p className="text-2xl font-semibold mb-xs">{stat.value}</p>
                 <p className={`text-sm ${
-                  stat.trend === 'up' ? 'text-success' : 
-                  stat.trend === 'down' ? 'text-danger' : 
-                  'text-text-secondary'
+                  stat.trend === 'up' ? 'text-success' : 'text-text-secondary'
                 }`}>
                   {stat.change}
                 </p>

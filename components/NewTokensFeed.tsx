@@ -17,33 +17,33 @@ interface TokenAlert {
 }
 
 export function NewTokensFeed() {
-  // Mock data - in production, this would come from real-time monitoring
+  // Mock data - in production, this would come from real-time monitoring of Raydium/Jupiter
   const tokens: TokenAlert[] = [
     {
       id: '1',
-      tokenAddress: '0x1234...5678',
-      name: 'SafeMoon V3',
-      symbol: 'SAFEV3',
-      liquidity: '125 BNB',
+      tokenAddress: 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263',
+      name: 'Bonk Inu',
+      symbol: 'BONK',
+      liquidity: '1,250 SOL',
       securityScore: 85,
       timestamp: new Date(Date.now() - 1000 * 60 * 5),
     },
     {
       id: '2',
-      tokenAddress: '0x8765...4321',
-      name: 'DogeCoin BSC',
-      symbol: 'DOGEBSC',
-      liquidity: '45 BNB',
-      securityScore: 45,
+      tokenAddress: 'So11111111111111111111111111111111111111112',
+      name: 'Wrapped SOL',
+      symbol: 'SOL',
+      liquidity: '5,450 SOL',
+      securityScore: 98,
       timestamp: new Date(Date.now() - 1000 * 60 * 12),
     },
     {
       id: '3',
-      tokenAddress: '0xabcd...efgh',
-      name: 'MetaVerse Token',
-      symbol: 'META',
-      liquidity: '320 BNB',
-      securityScore: 92,
+      tokenAddress: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+      name: 'USD Coin',
+      symbol: 'USDC',
+      liquidity: '8,320 SOL',
+      securityScore: 99,
       timestamp: new Date(Date.now() - 1000 * 60 * 25),
     },
   ];
