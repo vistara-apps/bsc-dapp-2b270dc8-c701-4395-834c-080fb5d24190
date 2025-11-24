@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: hsl(240, 10%, 4%);
+  --surface: hsl(240, 10%, 8%);
+  --primary: hsl(43, 96%, 50%);
+  --accent: hsl(43, 96%, 60%);
+  --success: hsl(120, 70%, 50%);
+  --danger: hsl(0, 70%, 50%);
+  --warning: hsl(40, 90%, 50%);
+  --text-primary: hsl(0, 0%, 95%);
+  --text-secondary: hsl(0, 0%, 70%);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .transition-fast {
+    transition: all 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  
+  .transition-slow {
+    transition: all 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
